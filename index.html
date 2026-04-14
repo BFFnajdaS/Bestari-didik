@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pusat Tuisyen Bestari Didik | Kajang & Bandar Puteri Bangi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #0a6b3c;
+    --green-light: #12884d;
+    --gold: #c9a84c;
+    --gold-light: #f0cc7a;
+    --dark: #0d1f12;
+    --white: #ffffff;
+    --off-white: #f7f9f5;
+    --grey: #6b7280;
+    --card-bg: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10, 107, 60, 0.97);
+    backdrop-filter: blur(10px);
+    padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.2;
+  }
+  .nav-logo span { display: block; font-size: 11px; font-family: 'Plus Jakarta Sans', sans-serif; color: rgba(255,255,255,0.7); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+  .nav-wa {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 13px; font-weight: 700;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: all 0.2s;
+  }
+  .nav-wa:hover { background: var(--gold-light); transform: scale(1.03); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #062b16 0%, #0a6b3c 60%, #0d4a28 100%);
+    display: flex; align-items: center;
+    padding: 100px 24px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { max-width: 600px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    padding: 8px 16px; border-radius: 50px;
+    font-size: 13px; font-weight: 600; margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 8vw, 58px);
+    font-weight: 800; color: white; line-height: 1.1;
+    margin-bottom: 16px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  .hero h1 span { color: var(--gold-light); }
+  .hero-sub {
+    font-size: 16px; color: rgba(255,255,255,0.8);
+    line-height: 1.7; margin-bottom: 32px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .hero-stars {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+  .stars { color: var(--gold); font-size: 20px; letter-spacing: 2px; }
+  .hero-stars p { color: rgba(255,255,255,0.8); font-size: 14px; }
+  .hero-stars strong { color: white; }
+  .hero-buttons {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 15px 28px; border-radius: 50px;
+    font-size: 15px; font-weight: 700;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.2s; box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 25px rgba(201,168,76,0.5); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 15px 28px; border-radius: 50px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+  /* STATS STRIP */
+  .stats {
+    background: var(--dark);
+    padding: 28px 24px;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 12px 32px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 800; color: var(--gold-light); line-height: 1; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* SECTION */
+  section { padding: 70px 24px; max-width: 700px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    background: rgba(10,107,60,0.1);
+    color: var(--green);
+    padding: 6px 14px; border-radius: 50px;
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 36px);
+    font-weight: 800; color: var(--dark); line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-desc { font-size: 15px; color: var(--grey); line-height: 1.8; margin-bottom: 36px; }
+
+  /* SUBJECTS */
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .subject-card {
+    background: white;
+    border: 1.5px solid #e8f0ec;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .subject-card:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(10,107,60,0.1); }
+  .subject-icon { font-size: 24px; margin-bottom: 8px; }
+  .subject-name { font-size: 13px; font-weight: 700; color: var(--dark); }
+  .subject-level { font-size: 11px; color: var(--grey); margin-top: 2px; }
+
+  /* LEVELS */
+  .levels-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .level-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1.5px solid #e8f0ec;
+    transition: all 0.2s;
+  }
+  .level-card:hover { border-color: var(--green-light); box-shadow: 0 4px 20px rgba(10,107,60,0.08); }
+  .level-badge {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 50px;
+    margin-bottom: 10px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .level-card h3 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .level-card p { font-size: 13px; color: var(--grey); line-height: 1.6; }
+
+  /* CLASS TYPES */
+  .class-cards { display: grid; gap: 16px; }
+  .class-card {
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    border: 1.5px solid #e8f0ec;
+    display: flex; gap: 18px; align-items: flex-start;
+    transition: all 0.2s;
+  }
+  .class-card:hover { border-color: var(--green); box-shadow: 0 6px 25px rgba(10,107,60,0.1); }
+  .class-icon {
+    width: 50px; height: 50px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .class-card h3 { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .class-card p { font-size: 14px; color: var(--grey); line-height: 1.6; }
+  .class-tag {
+    display: inline-block;
+    background: rgba(10,107,60,0.08);
+    color: var(--green);
+    font-size: 12px; font-weight: 600;
+    padding: 3px 10px; border-radius: 50px;
+    margin-top: 8px;
+  }
+
+  /* TESTIMONIALS */
+  .testimonial-cards { display: grid; gap: 14px; }
+  .testimonial-card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    border: 1.5px solid #e8f0ec;
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    position: absolute; top: 16px; right: 20px;
+    font-size: 60px; color: rgba(10,107,60,0.08);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+  .testimonial-stars { color: var(--gold); font-size: 14px; margin-bottom: 10px; }
+  .testimonial-text { font-size: 14px; color: #374151; line-height: 1.7; margin-bottom: 14px; font-style: italic; }
+  .testimonial-author { font-size: 13px; font-weight: 700; color: var(--dark); }
+  .testimonial-role { font-size: 12px; color: var(--grey); }
+
+  /* BRANCHES */
+  .branches-grid { display: grid; gap: 16px; }
+  .branch-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1.5px solid #e8f0ec;
+    transition: all 0.2s;
+  }
+  .branch-card:hover { border-color: var(--green); box-shadow: 0 6px 25px rgba(10,107,60,0.1); }
+  .branch-header {
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    padding: 18px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .branch-header h3 { font-size: 16px; font-weight: 700; color: white; }
+  .branch-badge {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 50px;
+    white-space: nowrap;
+  }
+  .branch-body { padding: 20px; }
+  .branch-info { display: flex; flex-direction: column; gap: 10px; }
+  .branch-row { display: flex; gap: 12px; align-items: flex-start; }
+  .branch-row-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .branch-row p { font-size: 14px; color: #374151; line-height: 1.5; }
+  .branch-row a { color: var(--green); font-weight: 600; text-decoration: none; }
+  .branch-wa {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 16px;
+    background: #25d366;
+    color: white;
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 14px; font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .branch-wa:hover { background: #1fbe5b; transform: translateY(-1px); }
+
+  /* HOURS */
+  .hours-card {
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    border: 1.5px solid #e8f0ec;
+  }
+  .hours-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 14px;
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-day { font-weight: 600; color: var(--dark); }
+  .hours-time { color: var(--grey); }
+  .hours-open { color: var(--green); font-weight: 700; }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--green), #073f22);
+    margin: 0 -24px;
+    padding: 60px 24px;
+    text-align: center;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 36px);
+    color: white; margin-bottom: 12px;
+  }
+  .cta-section p { color: rgba(255,255,255,0.8); font-size: 15px; margin-bottom: 28px; line-height: 1.7; }
+  .cta-wa {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25d366;
+    color: white;
+    padding: 16px 32px; border-radius: 50px;
+    font-size: 16px; font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: all 0.2s;
+  }
+  .cta-wa:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(37,211,102,0.5); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 30px 24px;
+    text-align: center;
+  }
+  footer p { color: rgba(255,255,255,0.4); font-size: 13px; line-height: 1.8; }
+  footer strong { color: rgba(255,255,255,0.7); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: #e8f0ec; margin: 0 auto; max-width: 700px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: #25d366;
+    color: white;
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    text-decoration: none;
+    transition: all 0.2s;
+    animation: pulse 2s infinite;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.8); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    Bestari Didik
+    <span>Pusat Tuisyen Berprestij</span>
+  </div>
+  <a href="https://wa.me/601251257920" class="nav-wa">
+    📲 Hubungi Kami
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">⭐ Rated 5.0 • 2 Cawangan di Kajang</div>
+    <h1>Pusat Tuisyen<br><span>Bestari Didik</span></h1>
+    <p class="hero-sub">Memacu kecemerlangan pelajar dari darjah 1 hingga SPM. Kelas berkumpulan & persendirian di Taman Bukit Mewah dan Bandar Puteri Bangi.</p>
+    <div class="hero-stars">
+      <div class="stars">★★★★★</div>
+      <p><strong>5.0</strong> daripada lebih 100 ulasan Google</p>
+    </div>
+    <div class="hero-buttons">
+      <a href="https://wa.me/601251257920" class="btn-primary">💬 WhatsApp Sekarang</a>
+      <a href="#cawangan" class="btn-secondary">📍 Lokasi Kami</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">100+</div>
+    <div class="stat-label">Ulasan Google</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">5.0★</div>
+    <div class="stat-label">Rating Penuh</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">2</div>
+    <div class="stat-label">Cawangan</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">PT3 & SPM</div>
+    <div class="stat-label">Keputusan Cemerlang</div>
+  </div>
+</div>
+
+<!-- SUBJECTS -->
+<section>
+  <div class="section-tag">Subjek Ditawarkan</div>
+  <h2 class="section-title">Semua Subjek<br>Di Bawah Satu Bumbung</h2>
+  <p class="section-desc">Kami menawarkan tuisyen untuk semua subjek utama kurikulum kebangsaan, diajar oleh guru-guru berpengalaman dan berdedikasi.</p>
+  <div class="subjects-grid">
+    <div class="subject-card">
+      <div class="subject-icon">📐</div>
+      <div class="subject-name">Matematik</div>
+      <div class="subject-level">Darjah 1 – SPM</div>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">➕</div>
+      <div class="subject-name">Add Maths</div>
+      <div class="subject-level">Tingkatan 4–5</div>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">🔬</div>
+      <div class="subject-name">Sains</div>
+      <div class="subject-level">Darjah 1 – SPM</div>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">⚗️</div>
+      <div class="subject-name">Kimia</div>
+      <div class="subject-level">Tingkatan 4–5</div>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">⚡</div>
+      <div class="subject-name">Fizik</div>
+      <div class="subject-level">Tingkatan 4–5</div>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">🧬</div>
+      <div class="subject-name">Biologi</div>
+      <div class="subject-level">Tingkatan 4–5</div>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">📝</div>
+      <div class="subject-name">Bahasa Melayu</div>
+      <div class="subject-level">Darjah 1 – SPM</div>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">🗣️</div>
+      <div class="subject-name">English</div>
+      <div class="subject-level">Darjah 1 – SPM</div>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">📖</div>
+      <div class="subject-name">Sejarah</div>
+      <div class="subject-level">Tingkatan 1–5</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LEVELS -->
+<section>
+  <div class="section-tag">Peringkat Pengajian</div>
+  <h2 class="section-title">Dari Sekolah Rendah<br>Hingga SPM</h2>
+  <p class="section-desc">Kami melayani pelajar dari semua peringkat dengan pendekatan pengajaran yang bersesuaian.</p>
+  <div class="levels-grid">
+    <div class="level-card">
+      <div class="level-badge">Sekolah Rendah</div>
+      <h3>Darjah 1–6</h3>
+      <p>Asas kukuh untuk UPSR. Fokus pada Matematik, BM, Bahasa Inggeris & Sains.</p>
+    </div>
+    <div class="level-card">
+      <div class="level-badge">Tingkatan 1–3</div>
+      <h3>Persediaan PT3</h3>
+      <p>Persediaan menyeluruh untuk peperiksaan PT3 dengan latihan intensif.</p>
+    </div>
+    <div class="level-card">
+      <div class="level-badge">Tingkatan 4–5</div>
+      <h3>Persediaan SPM</h3>
+      <p>Fokus penuh pada subjek SPM. Ramai pelajar kami meningkat dari gagal kepada A.</p>
+    </div>
+    <div class="level-card">
+      <div class="level-badge">Intensif</div>
+      <h3>Kelas Cuti Sekolah</h3>
+      <p>Program intensif semasa cuti sekolah untuk pengukuhan dan persediaan peperiksaan.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLASS TYPES -->
+<section>
+  <div class="section-tag">Jenis Kelas</div>
+  <h2 class="section-title">Pilih Cara Belajar<br>Yang Terbaik</h2>
+  <p class="section-desc">Kami menawarkan tiga pilihan pembelajaran untuk memenuhi keperluan setiap pelajar.</p>
+  <div class="class-cards">
+    <div class="class-card">
+      <div class="class-icon">👥</div>
+      <div>
+        <h3>Tuisyen Berkumpulan</h3>
+        <p>Kelas kecil maksimum 10 pelajar. Guru memberi perhatian kepada setiap pelajar untuk memastikan semua faham.</p>
+        <span class="class-tag">Paling Popular</span>
+      </div>
+    </div>
+    <div class="class-card">
+      <div class="class-icon">👤</div>
+      <div>
+        <h3>Tuisyen Persendirian (1-to-1)</h3>
+        <p>Sesi eksklusif antara guru dan pelajar. Sesuai untuk pelajar yang memerlukan perhatian penuh dan jadual fleksibel.</p>
+        <span class="class-tag">Fleksibel</span>
+      </div>
+    </div>
+    <div class="class-card">
+      <div class="class-icon">💻</div>
+      <div>
+        <h3>Tuisyen Dalam Talian</h3>
+        <p>Belajar dari rumah dengan kualiti pengajaran yang sama. Sesuai untuk pelajar yang tinggal jauh atau mempunyai jadual padat.</p>
+        <span class="class-tag">Dari Rumah</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-tag">Testimoni</div>
+  <h2 class="section-title">Kata Ibu Bapa<br>& Pelajar Kami</h2>
+  <p class="section-desc">Lebih 100 ulasan bintang 5 di Google. Ini cerita sebenar pelajar kami.</p>
+  <div class="testimonial-cards">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Cikgu Ghana has great vision for students' success. He has transformed a lot of students' lives. Apart achieving great academic results, students will learn abundance life learning values."</p>
+      <div class="testimonial-author">Ibu bapa pelajar SPM</div>
+      <div class="testimonial-role">Taman Bukit Mewah, Kajang</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Anak saya Bahasa Melayu sangat lemah sewaktu masuk ke sekolah Melayu. Selepas belajar di sini, Alhamdulillah, dia dapat A. Terima kasih Cikgu Ghana!"</p>
+      <div class="testimonial-author">Ibu bapa pelajar</div>
+      <div class="testimonial-role">Bandar Puteri Bangi</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Pusat tuisyen terbaik yang pernah saya sertai. Guru-guru sangat berdedikasi, persekitaran kondusif dan kaedah pengajaran yang berkesan. Sangat disyorkan!"</p>
+      <div class="testimonial-author">Pelajar SPM 2024</div>
+      <div class="testimonial-role">Kajang</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BRANCHES -->
+<section id="cawangan">
+  <div class="section-tag">2 Cawangan</div>
+  <h2 class="section-title">Cari Cawangan<br>Berhampiran Anda</h2>
+  <p class="section-desc">Kami mempunyai dua cawangan yang mudah diakses di kawasan Kajang dan Bandar Puteri Bangi.</p>
+  <div class="branches-grid">
+    <div class="branch-card">
+      <div class="branch-header">
+        <h3>Cawangan Taman Bukit Mewah</h3>
+        <div class="branch-badge">Kajang</div>
+      </div>
+      <div class="branch-body">
+        <div class="branch-info">
+          <div class="branch-row">
+            <div class="branch-row-icon">📍</div>
+            <p>No 28, Jalan Bukit Mewah 41, Taman Bukit Mewah, 43000 Kajang, Selangor</p>
+          </div>
+          <div class="branch-row">
+            <div class="branch-row-icon">📞</div>
+            <p><a href="tel:+60125125792">+60 12-512 5792</a></p>
+          </div>
+          <div class="branch-row">
+            <div class="branch-row-icon">⭐</div>
+            <p>83 ulasan • 5.0 bintang Google</p>
+          </div>
+        </div>
+        <a href="https://wa.me/601251257920" class="branch-wa">
+          <span>💬</span> WhatsApp Cawangan Ini
+        </a>
+      </div>
+    </div>
+    <div class="branch-card">
+      <div class="branch-header">
+        <h3>Cawangan Bandar Puteri Bangi</h3>
+        <div class="branch-badge">Bangi</div>
+      </div>
+      <div class="branch-body">
+        <div class="branch-info">
+          <div class="branch-row">
+            <div class="branch-row-icon">📍</div>
+            <p>17-1, Jalan Puteri 3A/1, Bandar Puteri Bangi, 43000 Kajang, Selangor</p>
+          </div>
+          <div class="branch-row">
+            <div class="branch-row-icon">📞</div>
+            <p><a href="tel:+60129015792">+60 12-901 5792</a></p>
+          </div>
+          <div class="branch-row">
+            <div class="branch-row-icon">⭐</div>
+            <p>28 ulasan • 5.0 bintang Google</p>
+          </div>
+        </div>
+        <a href="https://wa.me/601290157920" class="branch-wa">
+          <span>💬</span> WhatsApp Cawangan Ini
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOURS -->
+<section>
+  <div class="section-tag">Waktu Operasi</div>
+  <h2 class="section-title">Bila Kami Buka</h2>
+  <p class="section-desc">Kelas persendirian tersedia pada hujung minggu dan semasa cuti sekolah mengikut temujanji.</p>
+  <div class="hours-card">
+    <div class="hours-row">
+      <span class="hours-day">Isnin – Khamis</span>
+      <span class="hours-open">8:00 PM – 10:30 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Jumaat</span>
+      <span class="hours-open">8:00 PM – 10:30 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Sabtu</span>
+      <span class="hours-open">8:30 AM – 1:00 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Ahad</span>
+      <span class="hours-time">Tutup / Mengikut temujanji</span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Cuti Sekolah</span>
+      <span class="hours-open">Kelas Intensif Tersedia</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding: 0 0 70px;">
+  <div class="cta-section">
+    <h2>Daftarkan Anak Anda<br>Hari Ini</h2>
+    <p>Hubungi kami melalui WhatsApp untuk maklumat yuran, jadual kelas dan pendaftaran. Kami sedia membantu!</p>
+    <a href="https://wa.me/601251257920" class="cta-wa">
+      <span>💬</span> WhatsApp Sekarang — Percuma
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Pusat Tuisyen Bestari Didik</strong><br>
+  Taman Bukit Mewah, Kajang • Bandar Puteri Bangi<br>
+  +60 12-512 5792 | +60 12-901 5792</p>
+</footer>
+
+<!-- FLOAT WA BUTTON -->
+<a href="https://wa.me/601251257920" class="wa-float">💬</a>
+
+</body>
+</html>
